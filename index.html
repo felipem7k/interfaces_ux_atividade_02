@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGAA - IFSC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== HEADER / NAV ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <!-- Left: Home + Brand -->
+      <div class="header-left">
+        <a href="#" class="home-btn" title="Página inicial">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <div class="brand">
+          <span class="brand-name">SIGAA</span>
+          <span class="brand-sub">IFSC · Garopaba</span>
+        </div>
+      </div>
+
+      <!-- Center: Nav dropdowns -->
+      <nav class="header-nav">
+        <div class="nav-dropdown">
+          <button class="nav-btn">Ensino <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="dropdown-panel">
+            <a href="#">Turmas do Semestre</a>
+            <a href="#">Histórico</a>
+            <a href="#">Matrícula</a>
+            <a href="#">Trancamento</a>
+            <a href="#">Calendário Acadêmico</a>
+            <a href="#">Regulamento dos Cursos</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-btn">Pesquisa &amp; Extensão <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="dropdown-panel">
+            <a href="#">Projetos de Pesquisa</a>
+            <a href="#">Projetos de Extensão</a>
+            <a href="#">Iniciação Científica</a>
+            <a href="#">Publicações</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-btn">Serviços <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="dropdown-panel">
+            <a href="#">Bolsas</a>
+            <a href="#">Estágios</a>
+            <a href="#">Serviços Externos</a>
+            <a href="#">Ambientes Virtuais</a>
+            <a href="#">Módulos</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Right: semester + user -->
+      <div class="header-right">
+        <span class="semester-badge">2026.1</span>
+        <div class="user-menu-wrapper">
+          <button class="user-btn" id="userMenuBtn">
+            <img src="https://ui-avatars.com/api/?name=NA&background=4f8c5e&color=fff&size=36&rounded=true&bold=true" alt="Avatar" class="user-avatar">
+            <span class="user-name">Aluno</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header">
+              <img src="https://ui-avatars.com/api/?name=NA&background=4f8c5e&color=fff&size=48&rounded=true&bold=true" alt="Avatar">
+              <div>
+                <strong>Nome do Aluno</strong>
+                <span>Sistemas para Internet</span>
+              </div>
+            </div>
+            <div class="user-dropdown-links">
+              <a href="#" id="openProfileBtn"><i class="fa-solid fa-user"></i> Meu Perfil</a>
+              <a href="#"><i class="fa-solid fa-gear"></i> Configurações</a>
+              <a href="#"><i class="fa-solid fa-key"></i> Alterar Senha</a>
+              <hr>
+              <a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main">
+    <!-- Greeting -->
+    <section class="greeting">
+      <div>
+        <h1>Olá, Aluno!</h1>
+        <p>Terça-feira, 07 de abril de 2026 · Semestre 2026.1</p>
+      </div>
+    </section>
+
+    <!-- Important alert banner -->
+    <section class="alert-banner" id="alertBanner">
+      <div class="alert-banner-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div class="alert-banner-body">
+        <h3>Aula Cancelada — Amanhã</h3>
+        <p>Não haverá aula de <strong>Interfaces e Experiência do Usuário</strong> no dia <strong>08/04</strong> (quarta-feira).</p>
+      </div>
+      <button class="alert-banner-close" onclick="document.getElementById('alertBanner').style.display='none'" aria-label="Fechar alerta">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </section>
+
+    <!-- Dashboard grid -->
+    <div class="dashboard">
+
+      <!-- ===== LEFT COLUMN: Classes + Updates ===== -->
+      <div class="col-main">
+
+        <!-- Today's classes -->
+        <section class="card card-classes">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-calendar-day"></i> Hoje — Terça-feira</h2>
+            <a href="#" class="see-all">Ver semana completa <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="class-list">
+            <div class="class-item now">
+              <div class="class-time">
+                <span class="time">13:30</span>
+                <span class="time-end">15:10</span>
+              </div>
+              <div class="class-indicator"></div>
+              <div class="class-info">
+                <div class="class-badge now-badge">Agora</div>
+                <h3>Banco de Dados II</h3>
+                <p><i class="fa-solid fa-location-dot"></i> B205 &nbsp; <i class="fa-solid fa-clock"></i> 2N123</p>
+              </div>
+              <a href="#" class="class-action" title="Acessar turma"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="class-item upcoming">
+              <div class="class-time">
+                <span class="time">15:20</span>
+                <span class="time-end">17:00</span>
+              </div>
+              <div class="class-indicator"></div>
+              <div class="class-info">
+                <div class="class-badge upcoming-badge">Próxima</div>
+                <h3>Estrutura de Dados</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Laboratório A106 &nbsp; <i class="fa-solid fa-clock"></i> 4N123</p>
+              </div>
+              <a href="#" class="class-action" title="Acessar turma"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="class-item">
+              <div class="class-time">
+                <span class="time">17:10</span>
+                <span class="time-end">18:50</span>
+              </div>
+              <div class="class-indicator"></div>
+              <div class="class-info">
+                <h3>Programação para Internet I</h3>
+                <p><i class="fa-solid fa-location-dot"></i> B-205 / Lab A-107 &nbsp; <i class="fa-solid fa-clock"></i> 5N123</p>
+              </div>
+              <a href="#" class="class-action" title="Acessar turma"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upcoming events / deadlines merged with updates -->
+        <section class="card card-upcoming">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-bolt"></i> Próximos Eventos &amp; Atualizações</h2>
+          </div>
+          <div class="event-list">
+            <div class="event-item urgent">
+              <div class="event-date">
+                <span class="event-day">09</span>
+                <span class="event-month">ABR</span>
+              </div>
+              <div class="event-info">
+                <span class="event-tag tag-prova">Prova</span>
+                <h4>Prova 1 — Estrutura de Dados</h4>
+                <p>Conteúdo: Listas, Pilhas e Filas · Laboratório A106</p>
+              </div>
+              <span class="event-countdown">Em 2 dias</span>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-day">10</span>
+                <span class="event-month">ABR</span>
+              </div>
+              <div class="event-info">
+                <span class="event-tag tag-entrega">Entrega</span>
+                <h4>Trabalho de Banco de Dados II</h4>
+                <p>Modelagem e normalização — Entrega via SIGAA</p>
+              </div>
+              <span class="event-countdown">Em 3 dias</span>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-day">14</span>
+                <span class="event-month">ABR</span>
+              </div>
+              <div class="event-info">
+                <span class="event-tag tag-aula">Aula especial</span>
+                <h4>Seminário — Engenharia de Software I</h4>
+                <p>Apresentação de projetos em grupo · B-205</p>
+              </div>
+              <span class="event-countdown">Em 7 dias</span>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-day">31</span>
+                <span class="event-month">MAR</span>
+              </div>
+              <div class="event-info">
+                <span class="event-tag tag-update">Atualização</span>
+                <h4>Linguagem e Comunicação</h4>
+                <p>Nova Notícia: Aula do dia 31 de março</p>
+              </div>
+              <span class="event-countdown subtle">Passado</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- All components -->
+        <section class="card card-components">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-book"></i> Componentes Curriculares — 2026.1</h2>
+          </div>
+          <div class="component-grid">
+            <a href="#" class="component-card c1">
+              <div class="component-icon"><i class="fa-solid fa-database"></i></div>
+              <div class="component-body">
+                <h4>Banco de Dados II</h4>
+                <p>B205 · 2N123</p>
+              </div>
+            </a>
+            <a href="#" class="component-card c2">
+              <div class="component-icon"><i class="fa-solid fa-code-branch"></i></div>
+              <div class="component-body">
+                <h4>Engenharia de Software I</h4>
+                <p>B-205 · 6N123</p>
+              </div>
+            </a>
+            <a href="#" class="component-card c3">
+              <div class="component-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="component-body">
+                <h4>Estrutura de Dados</h4>
+                <p>Lab A106 · 4N123</p>
+              </div>
+            </a>
+            <a href="#" class="component-card c4">
+              <div class="component-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+              <div class="component-body">
+                <h4>Interfaces e Experiência do Usuário</h4>
+                <p>Horário flexível</p>
+              </div>
+            </a>
+            <a href="#" class="component-card c5">
+              <div class="component-icon"><i class="fa-solid fa-comments"></i></div>
+              <div class="component-body">
+                <h4>Linguagem e Comunicação</h4>
+                <p>B-205 · 3N123</p>
+              </div>
+            </a>
+            <a href="#" class="component-card c6">
+              <div class="component-icon"><i class="fa-solid fa-globe"></i></div>
+              <div class="component-body">
+                <h4>Programação para Internet I</h4>
+                <p>B-205 / Lab A-107 · 5N123</p>
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== RIGHT COLUMN: News + Quick Links ===== -->
+      <div class="col-side">
+
+        <!-- Quick links -->
+        <section class="card card-quick">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-link"></i> Acesso Rápido</h2>
+          </div>
+          <div class="quick-links">
+            <a href="#"><i class="fa-solid fa-clipboard-list"></i> Histórico</a>
+            <a href="#"><i class="fa-solid fa-calendar"></i> Calendário</a>
+            <a href="#"><i class="fa-solid fa-file-lines"></i> Regulamento</a>
+            <a href="#"><i class="fa-solid fa-chalkboard-user"></i> Ambientes Virtuais</a>
+            <a href="#"><i class="fa-solid fa-building-columns"></i> Fórum de Curso</a>
+            <a href="#"><i class="fa-solid fa-chart-bar"></i> Avaliação Institucional</a>
+          </div>
+        </section>
+
+        <!-- News (secondary) -->
+        <section class="card card-news">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-newspaper"></i> Notícias</h2>
+          </div>
+          <div class="news-list">
+            <div class="news-tab-bar">
+              <button class="news-tab active" data-tab="coord">Coordenação</button>
+              <button class="news-tab" data-tab="ifsc">IFSC</button>
+            </div>
+            <div class="news-content" id="newsCoord" style="display:block">
+              <div class="news-empty">
+                <i class="fa-regular fa-folder-open"></i>
+                <p>Nenhuma notícia da coordenação.</p>
+              </div>
+            </div>
+            <div class="news-content" id="newsIfsc" style="display:none">
+              <article class="news-item">
+                <span class="news-date">01/04/2026</span>
+                <h4>Sepei 2026 abre inscrições para torneio de robótica, vitrine de projetos, jornada startup e festival musical</h4>
+                <p>Estão abertas, até 30 de abril, as inscrições para as atividades Vitrine de Projetos, Torneio de Robótica, Jornada Startup e Festival Musical do 12° Seminário...</p>
+                <a href="#">Ler mais</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Published edicts -->
+        <section class="card card-editais">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-scroll"></i> Editais</h2>
+          </div>
+          <div class="news-empty">
+            <i class="fa-regular fa-folder-open"></i>
+            <p>Nenhum edital aberto no momento.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== HELP FLOATING BUTTON ========== -->
+  <button class="help-fab" id="helpFab" title="Ajuda">
+    <i class="fa-solid fa-question"></i>
+  </button>
+
+  <!-- Help popup -->
+  <div class="help-popup" id="helpPopup">
+    <div class="help-popup-header">
+      <h3>Central de Ajuda</h3>
+      <button class="help-popup-close" id="helpClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="help-popup-body">
+      <a href="#"><i class="fa-solid fa-book-open"></i> Guia do Aluno</a>
+      <a href="#"><i class="fa-solid fa-circle-question"></i> Perguntas Frequentes</a>
+      <a href="#"><i class="fa-solid fa-headset"></i> Suporte Técnico</a>
+      <a href="#"><i class="fa-solid fa-video"></i> Tutoriais em Vídeo</a>
+    </div>
+  </div>
+
+  <!-- ========== PROFILE MODAL ========== -->
+  <div class="modal-overlay" id="profileOverlay">
+    <div class="profile-modal">
+      <div class="profile-modal-header">
+        <h2>Meu Perfil</h2>
+        <button class="profile-modal-close" id="profileClose"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="profile-modal-body">
+        <!-- User card -->
+        <div class="profile-user-card">
+          <img src="https://ui-avatars.com/api/?name=NA&background=4f8c5e&color=fff&size=72&rounded=true&bold=true" alt="Avatar" class="profile-avatar">
+          <div class="profile-user-info">
+            <h3>Nome do Aluno</h3>
+            <span class="profile-course">Sistemas para Internet — Tecnologia</span>
+            <span class="profile-campus">Campus Garopaba</span>
+          </div>
+        </div>
+
+        <!-- Dados Institucionais -->
+        <div class="profile-section">
+          <h4><i class="fa-solid fa-building-columns"></i> Dados Institucionais</h4>
+          <div class="profile-grid">
+            <div class="profile-field">
+              <span class="profile-label">Matrícula</span>
+              <span class="profile-value">000000000000</span>
+            </div>
+            <div class="profile-field">
+              <span class="profile-label">Nível</span>
+              <span class="profile-value">Graduação</span>
+            </div>
+            <div class="profile-field">
+              <span class="profile-label">Status</span>
+              <span class="profile-value status-active">Cursando</span>
+            </div>
+            <div class="profile-field">
+              <span class="profile-label">Entrada</span>
+              <span class="profile-value">2025.1</span>
+            </div>
+            <div class="profile-field full-width">
+              <span class="profile-label">E-Mail</span>
+              <span class="profile-value">aluno@aluno.ifsc.edu.br</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Índices Acadêmicos -->
+        <div class="profile-section">
+          <h4><i class="fa-solid fa-chart-line"></i> Índices Acadêmicos</h4>
+          <div class="indices-grid">
+            <div class="indice-card">
+              <span class="indice-label">MC</span>
+              <span class="indice-value">8.5625</span>
+            </div>
+            <div class="indice-card">
+              <span class="indice-label">IRA</span>
+              <span class="indice-value">8.5625</span>
+            </div>
+            <div class="indice-card">
+              <span class="indice-label">IECH</span>
+              <span class="indice-value">1.0</span>
+            </div>
+            <div class="indice-card">
+              <span class="indice-label">IEPL</span>
+              <span class="indice-value">0.9143</span>
+            </div>
+            <div class="indice-card">
+              <span class="indice-label">IEA</span>
+              <span class="indice-value">7.8287</span>
+            </div>
+            <div class="indice-card">
+              <span class="indice-label">CAA</span>
+              <span class="indice-value">0.8562</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Links do perfil -->
+        <div class="profile-section">
+          <h4><i class="fa-solid fa-link"></i> Ações</h4>
+          <div class="profile-actions">
+            <a href="#" class="profile-action-btn"><i class="fa-solid fa-pen"></i> Atualizar Perfil</a>
+            <a href="#" class="profile-action-btn"><i class="fa-solid fa-id-card"></i> Meus Dados Pessoais</a>
+            <a href="#" class="profile-action-btn"><i class="fa-solid fa-wifi"></i> Atualizar Dados ICPEdu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
